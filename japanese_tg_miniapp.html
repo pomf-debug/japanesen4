@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>日本語 — Месяц 1</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#fff);
+  --bg2:var(--tg-theme-secondary-bg-color,#f2f2f7);
+  --tx:var(--tg-theme-text-color,#1c1c1e);
+  --hint:var(--tg-theme-hint-color,#8e8e93);
+  --btn:var(--tg-theme-button-color,#007aff);
+  --btn-tx:var(--tg-theme-button-text-color,#fff);
+  --link:var(--tg-theme-link-color,#007aff);
+  --sep:rgba(128,128,128,.15);
+  --red:#d93025; --orange:#f57c00; --green:#2e7d32; --teal:#00695c;
+  --gold:#c8860b; --r:14px; --r-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;
+  font-size:15px;line-height:1.5;
+  display:flex;flex-direction:column;
+}
+
+/* ── SCROLLABLE AREA ── */
+#app-scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));
+}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--bg);
+  border-top:0.5px solid var(--sep);
+  display:flex;z-index:999;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  background:rgba(var(--tg-theme-bg-color-rgb,255,255,255),.92);
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:8px 2px 5px;gap:3px;background:none;border:none;
+  color:var(--hint);font-size:10px;cursor:pointer;transition:color .15s;
+}
+.nb.on{color:var(--btn);}
+.nb svg{width:24px;height:24px;fill:currentColor;}
+
+/* ── VIEWS ── */
+.view{display:none;padding:16px;animation:fi .18s ease;}
+.view.on{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── LESSON DETAIL ── */
+#vld{display:none;height:100%;overflow:hidden;flex-direction:column;}
+#vld.on{display:flex;}
+.ld-head{
+  padding:12px 16px 10px;background:var(--bg);
+  border-bottom:0.5px solid var(--sep);flex-shrink:0;
+}
+.back-btn{
+  color:var(--btn);background:none;border:none;
+  font-size:15px;cursor:pointer;display:flex;align-items:center;gap:4px;
+  padding:4px 0 8px;
+}
+.ld-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;}
+
+/* ── TYPOGRAPHY ── */
+.page-h{font-size:22px;font-weight:700;letter-spacing:-.3px;margin-bottom:4px;}
+.page-s{color:var(--hint);font-size:13px;margin-bottom:20px;}
+.sec-label{
+  font-size:11px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--hint);margin-bottom:8px;margin-top:4px;
+}
+
+/* ── CARDS ── */
+.card{background:var(--bg2);border-radius:var(--r);padding:16px;margin-bottom:10px;}
+.card-row{
+  background:var(--bg2);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:8px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:opacity .1s;
+}
+.card-row:active{opacity:.65;}
+
+/* ── STATS ── */
+.stats-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.stat-c{background:var(--bg2);border-radius:var(--r);padding:12px 6px;text-align:center;}
+.sn{font-size:26px;font-weight:700;line-height:1;}
+.sl{font-size:10px;color:var(--hint);margin-top:3px;letter-spacing:.02em;}
+
+/* ── STREAK ── */
+.streak{
+  border-radius:var(--r);padding:16px 18px;margin-bottom:12px;
+  background:linear-gradient(135deg,#ff6b35,#f7931e);
+  display:flex;align-items:center;gap:14px;color:#fff;
+}
+.streak-n{font-size:32px;font-weight:800;line-height:1;}
+.streak-l{font-size:12px;opacity:.88;margin-top:2px;}
+.streak-icon{font-size:36px;}
+
+/* ── DUE BANNER ── */
+.due-b{
+  background:var(--bg2);border-radius:var(--r);
+  padding:14px 16px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.due-num{font-size:22px;font-weight:700;color:var(--red);}
+.due-lbl{font-size:12px;color:var(--hint);margin-top:1px;}
+.due-go{
+  background:var(--red);color:#fff;border:none;
+  border-radius:var(--r-sm);padding:9px 18px;
+  font-size:13px;font-weight:600;cursor:pointer;
+}
+
+/* ── LESSON LIST ── */
+.les-num{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--btn);color:var(--btn-tx);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;flex-shrink:0;
+}
+.les-num.done{background:var(--green);}
+.les-num.lock{background:var(--hint);opacity:.5;}
+.les-info{flex:1;}
+.les-t{font-weight:600;font-size:14px;margin-bottom:2px;}
+.les-s{color:var(--hint);font-size:12px;}
+.les-arr{color:var(--hint);font-size:20px;line-height:1;}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;margin-right:4px;}
+.tn5{background:#e8f0fe;color:#1a5ca8;}
+.tn4{background:#e8f5e9;color:#2e7d32;}
+.tn3{background:#fff3e0;color:#e65100;}
+.tn2{background:#fce8e6;color:#c0392b;}
+
+/* ── GRAMMAR ACCORDION ── */
+.gr-item{border-bottom:0.5px solid var(--sep);}
+.gr-head{
+  padding:13px 0;display:flex;align-items:center;gap:8px;
+  cursor:pointer;user-select:none;
+}
+.gr-head:active{opacity:.65;}
+.gr-pill{
+  font-size:10px;padding:2px 8px;border-radius:20px;font-weight:700;
+  white-space:nowrap;background:rgba(0,122,255,.1);color:var(--btn);
+}
+.gr-t{flex:1;font-weight:600;font-size:14px;}
+.gr-arr{color:var(--hint);font-size:14px;transition:transform .2s;}
+.gr-arr.o{transform:rotate(90deg);}
+.gr-body{display:none;padding-bottom:16px;}
+.gr-body.o{display:block;}
+.gr-exp{font-size:13.5px;line-height:1.75;white-space:pre-line;margin-bottom:12px;color:var(--tx);}
+.ex{
+  background:var(--bg);border-left:3px solid var(--btn);
+  border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:6px;
+}
+.ex-j{font-size:15px;font-weight:500;margin-bottom:2px;}
+.ex-r{font-size:12px;color:var(--hint);}
+.ex-n{font-size:11px;color:var(--teal);margin-top:2px;font-style:italic;}
+
+/* ── KANJI SRS ── */
+.kc-wrap{perspective:1000px;cursor:pointer;margin-bottom:18px;}
+.kc-inner{
+  position:relative;transition:transform .45s;
+  transform-style:preserve-3d;
+  min-height:230px;
+}
+.kc-inner.flip{transform:rotateY(180deg);}
+.kf,.kb{
+  width:100%;min-height:230px;border-radius:18px;
+  background:var(--bg2);padding:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.kb{position:absolute;top:0;left:0;transform:rotateY(180deg);justify-content:flex-start;padding-top:20px;}
+.k-char{
+  font-size:96px;line-height:1;
+  font-family:'Hiragino Mincho ProN','Yu Mincho','Source Han Serif',serif;
+  margin-bottom:10px;
+}
+.k-tap{font-size:12px;color:var(--hint);}
+.k-meaning{font-size:22px;font-weight:700;text-align:center;margin-bottom:14px;width:100%;}
+.k-reads{display:flex;gap:20px;justify-content:center;margin-bottom:12px;width:100%;}
+.k-rl{font-size:10px;color:var(--hint);letter-spacing:.05em;margin-bottom:2px;text-align:center;}
+.k-rv{font-size:16px;font-weight:600;text-align:center;}
+.k-exs{width:100%;border-top:0.5px solid var(--sep);padding-top:10px;margin-top:4px;}
+.k-ex-row{font-size:13px;padding:4px 0;color:var(--tx);border-bottom:0.5px solid var(--sep);}
+.k-ex-row:last-child{border:none;}
+
+.srs-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:20px;}
+.sb{
+  border:none;border-radius:var(--r-sm);padding:10px 2px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:opacity .1s;
+}
+.sb:active{opacity:.65;}
+.sb .iv{font-size:10px;font-weight:400;opacity:.75;}
+.sa{background:#fce8e6;color:#c0392b;}
+.sh{background:#fff3e0;color:#e65100;}
+.sg{background:#e8f0fe;color:#1a5ca8;}
+.se{background:#e8f5e9;color:#2e7d32;}
+
+.k-counter{text-align:center;font-size:12px;color:var(--hint);margin-bottom:12px;}
+.k-prog{height:3px;background:var(--sep);border-radius:2px;margin-bottom:16px;overflow:hidden;}
+.k-prog-f{height:100%;background:var(--btn);transition:width .3s;}
+
+/* ── QUIZ ── */
+.qz-prog{height:3px;background:var(--sep);border-radius:2px;margin-bottom:20px;overflow:hidden;}
+.qz-prog-f{height:100%;background:var(--btn);transition:width .4s;}
+.qz-q{font-size:17px;font-weight:700;margin-bottom:6px;line-height:1.45;}
+.qz-ctx{font-size:13px;color:var(--hint);margin-bottom:18px;}
+.qz-opts{display:flex;flex-direction:column;gap:8px;}
+.qo{
+  background:var(--bg2);border:1.5px solid transparent;
+  border-radius:var(--r-sm);padding:13px 16px;
+  font-size:14px;cursor:pointer;transition:all .15s;text-align:left;width:100%;
+}
+.qo:active{opacity:.75;}
+.qo.cor{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32;font-weight:600;}
+.qo.wrg{background:#fce8e6;border-color:#c0392b;color:#c0392b;}
+.qo.dim{opacity:.45;pointer-events:none;}
+.qz-exp{
+  margin-top:12px;background:var(--bg2);border-radius:var(--r-sm);
+  padding:12px 14px;font-size:13px;color:var(--hint);display:none;
+  border-left:3px solid var(--btn);border-radius:0 var(--r-sm) var(--r-sm) 0;
+}
+.qz-exp.on{display:block;}
+.qz-next{
+  margin-top:16px;width:100%;padding:14px;background:var(--btn);
+  color:var(--btn-tx);border:none;border-radius:var(--r-sm);
+  font-size:15px;font-weight:600;cursor:pointer;display:none;
+}
+.qz-next.on{display:block;}
+
+/* ── RESULT ── */
+.res{text-align:center;padding:32px 16px;}
+.res-em{font-size:64px;margin-bottom:10px;}
+.res-sc{font-size:52px;font-weight:800;color:var(--btn);}
+.res-lb{font-size:15px;color:var(--hint);margin-bottom:6px;}
+.res-msg{font-size:14px;margin-bottom:28px;line-height:1.55;}
+
+/* ── BUTTONS ── */
+.btn{
+  display:block;width:100%;background:var(--btn);color:var(--btn-tx);
+  border:none;border-radius:var(--r-sm);padding:14px;
+  font-size:15px;font-weight:600;cursor:pointer;text-align:center;
+  transition:opacity .1s;margin-bottom:10px;
+}
+.btn:active{opacity:.8;}
+.btn-sec{
+  background:var(--bg2);color:var(--tx);
+  border:none;border-radius:var(--r-sm);padding:14px;
+  font-size:15px;font-weight:600;cursor:pointer;
+  display:block;width:100%;text-align:center;margin-bottom:10px;
+}
+.btn-sec:active{opacity:.65;}
+
+/* ── QUIZ SELECT CARDS ── */
+.qtype{
+  background:var(--bg2);border-radius:var(--r);padding:16px;
+  display:flex;align-items:center;gap:14px;cursor:pointer;
+  margin-bottom:10px;transition:opacity .1s;
+}
+.qtype:active{opacity:.65;}
+.qtype-icon{font-size:26px;width:48px;text-align:center;}
+.qtype-t{font-weight:600;font-size:15px;}
+.qtype-s{font-size:12px;color:var(--hint);}
+
+/* ── MISC ── */
+.div{height:0.5px;background:var(--sep);margin:12px 0;}
+.empty{text-align:center;padding:48px 16px;color:var(--hint);}
+.empty-e{font-size:56px;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<!-- LESSON DETAIL SUB-VIEW -->
+<div id="vld">
+  <div class="ld-head">
+    <button class="back-btn" id="ld-back">‹ Уроки</button>
+    <div style="font-size:18px;font-weight:700;" id="ld-title"></div>
+    <div style="font-size:12px;color:var(--hint);margin-top:2px;" id="ld-sub"></div>
+  </div>
+  <div class="ld-scroll" id="ld-body"></div>
+</div>
+
+<!-- SCROLLABLE MAIN -->
+<div id="app-scroll">
+  <!-- HOME -->
+  <div id="v-home" class="view on">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <div>
+        <div style="font-size:22px;font-weight:800;letter-spacing:-.3px;">日本語 復習</div>
+        <div style="font-size:13px;color:var(--hint);">Месяц 1 — Восстановление</div>
+      </div>
+      <div style="font-size:36px;line-height:1;font-family:'Hiragino Mincho ProN',serif;color:var(--btn);opacity:.3;">語</div>
+    </div>
+    <div class="streak" id="home-streak">
+      <div class="streak-icon">🔥</div>
+      <div><div class="streak-n" id="streak-num">0</div><div class="streak-l">дней подряд</div></div>
+    </div>
+    <div class="stats-g">
+      <div class="stat-c"><div class="sn" id="st-due" style="color:var(--red)">0</div><div class="sl">к повторению</div></div>
+      <div class="stat-c"><div class="sn" id="st-done" style="color:var(--green)">0</div><div class="sl">изучено</div></div>
+      <div class="stat-c"><div class="sn" id="st-les">0/8</div><div class="sl">уроков</div></div>
+    </div>
+    <div id="home-due-banner"></div>
+    <div class="sec-label">Быстрый старт</div>
+    <button class="btn" onclick="startKanjiSession()">漢字 — Повторить карточки</button>
+    <button class="btn-sec" onclick="showView('test')">📝 Пройти тест</button>
+    <div class="div"></div>
+    <div class="sec-label">Прогресс по кандзи</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+        <span>Новые</span><span id="prog-new" style="font-weight:600">60</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+        <span>В изучении</span><span id="prog-learn" style="font-weight:600;color:var(--orange)">0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;">
+        <span>Выучено (&gt;7 дней)</span><span id="prog-rev" style="font-weight:600;color:var(--green)">0</span>
+      </div>
+      <div style="height:6px;background:var(--sep);border-radius:3px;overflow:hidden;">
+        <div id="prog-bar" style="height:100%;background:var(--green);border-radius:3px;transition:width .5s;width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <div id="v-lessons" class="view">
+    <div class="page-h">Уроки — Месяц 1</div>
+    <div class="page-s">Восстановление Genki 1–2 и переход к New Approach</div>
+    <div id="les-list"></div>
+  </div>
+
+  <!-- KANJI -->
+  <div id="v-kanji" class="view">
+    <div class="page-h">漢字 — Кандзи</div>
+    <div class="page-s">Система интервального повторения (Anki)</div>
+    <div id="kanji-main"></div>
+  </div>
+
+  <!-- TEST -->
+  <div id="v-test" class="view">
+    <div id="test-main"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb on" id="nb-home" onclick="showView('home')">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    ホーム
+  </button>
+  <button class="nb" id="nb-lessons" onclick="showView('lessons')">
+    <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zM21 18.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+    Уроки
+  </button>
+  <button class="nb" id="nb-kanji" onclick="showView('kanji')">
+    <svg viewBox="0 0 24 24"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z"/></svg>
+    漢字
+  </button>
+  <button class="nb" id="nb-test" onclick="showView('test')">
+    <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+    Тест
+  </button>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════════════
+// TELEGRAM INIT
+// ═══════════════════════════════════════════════════
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+function haptic(t='light'){tg?.HapticFeedback?.impactOccurred(t);}
+function hapticNotify(t='success'){tg?.HapticFeedback?.notificationOccurred(t);}
+
+// ═══════════════════════════════════════════════════
+// KANJI DATA  (60 cards from Genki 1–2)
+// ═══════════════════════════════════════════════════
+const KD=[
+  {id:'k01',k:'日',m:'день / солнце',kun:'ひ',on:'ニチ・ジツ',ex:['日曜日（にちようび）','今日（きょう）','毎日（まいにち）'],n:'N5'},
+  {id:'k02',k:'月',m:'луна / месяц',kun:'つき',on:'ゲツ・ガツ',ex:['月曜日（げつようび）','毎月（まいつき）','先月（せんげつ）'],n:'N5'},
+  {id:'k03',k:'火',m:'огонь',kun:'ひ',on:'カ',ex:['火曜日（かようび）','花火（はなび）','火事（かじ）'],n:'N5'},
+  {id:'k04',k:'水',m:'вода',kun:'みず',on:'スイ',ex:['水曜日（すいようび）','水泳（すいえい）','水道（すいどう）'],n:'N5'},
+  {id:'k05',k:'木',m:'дерево',kun:'き',on:'モク・ボク',ex:['木曜日（もくようび）','木材（もくざい）','植木（うえき）'],n:'N5'},
+  {id:'k06',k:'金',m:'золото / деньги',kun:'かね・かな',on:'キン・コン',ex:['金曜日（きんようび）','お金（おかね）','金色（きんいろ）'],n:'N5'},
+  {id:'k07',k:'土',m:'земля / суббота',kun:'つち',on:'ド・ト',ex:['土曜日（どようび）','土地（とち）','土台（どだい）'],n:'N5'},
+  {id:'k08',k:'山',m:'гора',kun:'やま',on:'サン',ex:['富士山（ふじさん）','山道（やまみち）','登山（とざん）'],n:'N5'},
+  {id:'k09',k:'川',m:'река',kun:'かわ',on:'セン',ex:['川（かわ）','川岸（かわぎし）','河川（かせん）'],n:'N5'},
+  {id:'k10',k:'人',m:'человек / люди',kun:'ひと',on:'ジン・ニン',ex:['人（ひと）','日本人（にほんじん）','人気（にんき）'],n:'N5'},
+  {id:'k11',k:'口',m:'рот',kun:'くち',on:'コウ・ク',ex:['口（くち）','出口（でぐち）','入口（いりぐち）'],n:'N5'},
+  {id:'k12',k:'手',m:'рука',kun:'て',on:'シュ',ex:['手（て）','手紙（てがみ）','上手（じょうず）'],n:'N5'},
+  {id:'k13',k:'目',m:'глаз',kun:'め',on:'モク・ボク',ex:['目（め）','目的（もくてき）','注目（ちゅうもく）'],n:'N5'},
+  {id:'k14',k:'耳',m:'ухо',kun:'みみ',on:'ジ',ex:['耳（みみ）','耳鼻科（じびか）','耳鳴り（みみなり）'],n:'N5'},
+  {id:'k15',k:'子',m:'ребёнок',kun:'こ',on:'シ・ス',ex:['子供（こども）','子猫（こねこ）','電子（でんし）'],n:'N5'},
+  {id:'k16',k:'女',m:'женщина',kun:'おんな',on:'ジョ・ニョ',ex:['女性（じょせい）','彼女（かのじょ）','女子（じょし）'],n:'N5'},
+  {id:'k17',k:'男',m:'мужчина',kun:'おとこ',on:'ダン・ナン',ex:['男性（だんせい）','男子（だんし）','長男（ちょうなん）'],n:'N5'},
+  {id:'k18',k:'大',m:'большой',kun:'おお',on:'ダイ・タイ',ex:['大学（だいがく）','大切（たいせつ）','大人（おとな）'],n:'N5'},
+  {id:'k19',k:'小',m:'маленький',kun:'ちい・こ',on:'ショウ',ex:['小学校（しょうがっこう）','小説（しょうせつ）','小さい（ちいさい）'],n:'N5'},
+  {id:'k20',k:'中',m:'середина / внутри',kun:'なか',on:'チュウ',ex:['中学校（ちゅうがっこう）','中心（ちゅうしん）','中国（ちゅうごく）'],n:'N5'},
+  {id:'k21',k:'上',m:'верх / над',kun:'うえ・かみ',on:'ジョウ',ex:['上手（じょうず）','上着（うわぎ）','上司（じょうし）'],n:'N5'},
+  {id:'k22',k:'下',m:'низ / под',kun:'した・しも',on:'カ・ゲ',ex:['下手（へた）','地下（ちか）','下着（したぎ）'],n:'N5'},
+  {id:'k23',k:'今',m:'сейчас / нынешний',kun:'いま',on:'コン・キン',ex:['今日（きょう）','今夜（こんや）','今年（ことし）'],n:'N5'},
+  {id:'k24',k:'何',m:'что / сколько',kun:'なに・なん',on:'カ',ex:['何（なに）','何時（なんじ）','何人（なんにん）'],n:'N5'},
+  {id:'k25',k:'年',m:'год',kun:'とし',on:'ネン',ex:['今年（ことし）','来年（らいねん）','去年（きょねん）'],n:'N5'},
+  {id:'k26',k:'時',m:'время / час',kun:'とき',on:'ジ',ex:['時間（じかん）','時計（とけい）','何時（なんじ）'],n:'N5'},
+  {id:'k27',k:'分',m:'минута / понимать',kun:'わ',on:'フン・ブン',ex:['三分（さんぷん）','自分（じぶん）','気分（きぶん）'],n:'N5'},
+  {id:'k28',k:'半',m:'половина',kun:'なか',on:'ハン',ex:['半分（はんぶん）','一時半（いちじはん）','半年（はんとし）'],n:'N5'},
+  {id:'k29',k:'百',m:'сто',kun:'もも',on:'ヒャク',ex:['百円（ひゃくえん）','三百（さんびゃく）','何百（なんびゃく）'],n:'N5'},
+  {id:'k30',k:'千',m:'тысяча',kun:'ち',on:'セン',ex:['千円（せんえん）','三千（さんぜん）','何千（なんぜん）'],n:'N5'},
+  {id:'k31',k:'万',m:'десять тысяч',kun:'よろず',on:'マン・バン',ex:['一万（いちまん）','万国（ばんこく）','万年（まんねん）'],n:'N5'},
+  {id:'k32',k:'円',m:'иена / круг',kun:'まる',on:'エン',ex:['百円（ひゃくえん）','円形（えんけい）','円満（えんまん）'],n:'N5'},
+  {id:'k33',k:'学',m:'учёба / изучать',kun:'まな',on:'ガク',ex:['学校（がっこう）','大学（だいがく）','学生（がくせい）'],n:'N5'},
+  {id:'k34',k:'生',m:'жизнь / рождение',kun:'い・う・き',on:'セイ・ショウ',ex:['先生（せんせい）','学生（がくせい）','生活（せいかつ）'],n:'N5'},
+  {id:'k35',k:'先',m:'впереди / сначала',kun:'さき',on:'セン',ex:['先生（せんせい）','先週（せんしゅう）','先月（せんげつ）'],n:'N5'},
+  {id:'k36',k:'父',m:'отец',kun:'ちち',on:'フ',ex:['父（ちち）','父親（ちちおや）','祖父（そふ）'],n:'N5'},
+  {id:'k37',k:'母',m:'мать',kun:'はは',on:'ボ',ex:['母（はは）','母親（ははおや）','祖母（そぼ）'],n:'N5'},
+  {id:'k38',k:'友',m:'друг',kun:'とも',on:'ユウ',ex:['友達（ともだち）','友人（ゆうじん）','親友（しんゆう）'],n:'N5'},
+  {id:'k39',k:'食',m:'еда / есть',kun:'た・く',on:'ショク',ex:['食べる（たべる）','食事（しょくじ）','食堂（しょくどう）'],n:'N5'},
+  {id:'k40',k:'飲',m:'пить',kun:'の',on:'イン',ex:['飲む（のむ）','飲み物（のみもの）','飲食（いんしょく）'],n:'N5'},
+  {id:'k41',k:'見',m:'видеть / смотреть',kun:'み',on:'ケン',ex:['見る（みる）','意見（いけん）','見物（けんぶつ）'],n:'N5'},
+  {id:'k42',k:'来',m:'приходить',kun:'く・き',on:'ライ',ex:['来る（くる）','来年（らいねん）','来週（らいしゅう）'],n:'N5'},
+  {id:'k43',k:'行',m:'идти / поехать',kun:'い・ゆ',on:'コウ・ギョウ',ex:['行く（いく）','旅行（りょこう）','銀行（ぎんこう）'],n:'N5'},
+  {id:'k44',k:'帰',m:'возвращаться',kun:'かえ',on:'キ',ex:['帰る（かえる）','帰国（きこく）','帰宅（きたく）'],n:'N5'},
+  {id:'k45',k:'買',m:'покупать',kun:'か',on:'バイ',ex:['買う（かう）','買い物（かいもの）','売買（ばいばい）'],n:'N5'},
+  {id:'k46',k:'読',m:'читать',kun:'よ',on:'ドク・トク',ex:['読む（よむ）','読書（どくしょ）','読者（どくしゃ）'],n:'N5'},
+  {id:'k47',k:'書',m:'писать',kun:'か',on:'ショ',ex:['書く（かく）','書類（しょるい）','辞書（じしょ）'],n:'N5'},
+  {id:'k48',k:'話',m:'говорить / рассказ',kun:'はな',on:'ワ',ex:['話す（はなす）','電話（でんわ）','会話（かいわ）'],n:'N5'},
+  {id:'k49',k:'聞',m:'слушать / спрашивать',kun:'き',on:'ブン・モン',ex:['聞く（きく）','新聞（しんぶん）','見聞（けんぶん）'],n:'N5'},
+  {id:'k50',k:'電',m:'электричество',kun:'-',on:'デン',ex:['電話（でんわ）','電車（でんしゃ）','電気（でんき）'],n:'N5'},
+  {id:'k51',k:'車',m:'автомобиль / транспорт',kun:'くるま',on:'シャ',ex:['電車（でんしゃ）','自動車（じどうしゃ）','自転車（じてんしゃ）'],n:'N5'},
+  {id:'k52',k:'駅',m:'станция',kun:'-',on:'エキ',ex:['駅（えき）','駅前（えきまえ）','終点駅（しゅうてんえき）'],n:'N5'},
+  {id:'k53',k:'店',m:'магазин',kun:'みせ',on:'テン',ex:['お店（おみせ）','本屋（ほんや）','店員（てんいん）'],n:'N5'},
+  {id:'k54',k:'本',m:'книга / настоящий',kun:'もと',on:'ホン',ex:['本（ほん）','日本（にほん）','本当（ほんとう）'],n:'N5'},
+  {id:'k55',k:'私',m:'я / частный',kun:'わたし',on:'シ',ex:['私（わたし）','私立（しりつ）','私語（しご）'],n:'N5'},
+  {id:'k56',k:'語',m:'язык / слово',kun:'かた',on:'ゴ',ex:['日本語（にほんご）','英語（えいご）','語学（ごがく）'],n:'N5'},
+  {id:'k57',k:'国',m:'страна',kun:'くに',on:'コク',ex:['国（くに）','外国（がいこく）','国語（こくご）'],n:'N5'},
+  {id:'k58',k:'毎',m:'каждый',kun:'-',on:'マイ',ex:['毎日（まいにち）','毎週（まいしゅう）','毎年（まいとし）'],n:'N5'},
+  {id:'k59',k:'週',m:'неделя',kun:'-',on:'シュウ',ex:['今週（こんしゅう）','来週（らいしゅう）','毎週（まいしゅう）'],n:'N4'},
+  {id:'k60',k:'体',m:'тело / физический',kun:'からだ',on:'タイ・テイ',ex:['体（からだ）','体力（たいりょく）','体操（たいそう）'],n:'N4'},
+];
+
+// ═══════════════════════════════════════════════════
+// LESSONS DATA
+// ═══════════════════════════════════════════════════
+const LESSONS=[
+  {
+    id:1,title:'Genki 1: Частицы и て-форма',sub:'Занятие 1 — уроки 1–6',
+    grammar:[
+      {
+        pill:'は vs が',title:'Частицы は и が: различие',
+        exp:`は — тема предложения (topic marker): говорим «о чём» предложение.
+が — подлежащее (subject marker): указывает «кто/что» совершает действие; выделяет новую информацию; обязателен в некоторых структурах.
+
+Ключевые случаи が:
+• вопрос «кто?» → ответ всегда с が
+• эмоции/состояния: ～が好きです、～がわかります
+• потенциальная форма: 泳げます
+• придаточные: 私が来る前に`,
+        examples:[
+          {j:'私は学生です。',r:'Я — студент. (тема: я)',n:'は — то, о чём говорим'},
+          {j:'だれが来ましたか？　田中さんが来ました。',r:'Кто пришёл? — Пришёл Танака.',n:'が — выделяет «именно кто»'},
+          {j:'私はケーキが好きです。',r:'Я люблю торт.',n:'は = тема, が = объект состояния'},
+        ]
+      },
+      {
+        pill:'Частицы',title:'Частицы: を・に・で・へ・と・も',
+        exp:`を: объект прямого действия (кого/что делают)
+に: место нахождения + время + цель движения
+で: место действия + инструмент/средство
+へ: направление движения (взаимозаменяем с に в этом значении)
+と: вместе с кем; союз «и» при перечислении
+も: тоже / тоже не (заменяет は/が/を в значении «тоже»)`,
+        examples:[
+          {j:'日本語を勉強します。',r:'Изучаю японский язык.',n:'を — прямой объект'},
+          {j:'図書館で勉強します。',r:'Занимаюсь в библиотеке.',n:'で — место действия'},
+          {j:'駅に行きます。',r:'Иду на станцию.',n:'に — цель движения'},
+          {j:'友達と映画を見ます。',r:'Смотрю фильм с другом.',n:'と — «вместе с»'},
+          {j:'私も行きます。',r:'Я тоже пойду.',n:'も — «тоже»'},
+        ]
+      },
+      {
+        pill:'て-форма',title:'て-форма: образование',
+        exp:`Глаголы группы 1 (う-глаголы): изменение окончания
+• く → いて (書く→書いて)  例外: 行く→行って
+• ぐ → いで (泳ぐ→泳いで)
+• す → して (話す→話して)
+• つ/る/う → って (待つ→待って、帰る→帰って、買う→買って)
+• ぬ/む/ぶ → んで (飲む→飲んで、遊ぶ→遊んで)
+
+Глаголы группы 2 (る-глаголы):
+• る → て (食べる→食べて、見る→見て)
+
+Неправильные:
+• する → して  ·  くる → きて`,
+        examples:[
+          {j:'手紙を書いて、友達に送ります。',r:'Напишу письмо и отправлю другу.',n:'て-форма связывает действия'},
+          {j:'食べてから、歯を磨きます。',r:'После того как поем, почищу зубы.',n:'てから = «после того как»'},
+        ]
+      },
+      {
+        pill:'ている',title:'～ている: процесс и состояние',
+        exp:`ている выражает два разных значения — важно понять контекст:
+
+1. Действие в процессе (длящееся, как Progressive):
+   今、本を読んでいます。— Сейчас читаю книгу.
+
+2. Состояние как результат завершённого действия:
+   結婚しています。— Женат/замужем. (= «уже вступила в брак»)
+   東京に住んでいます。— Живу в Токио.
+   眼鏡をかけています。— В очках.
+
+Совет: глаголы движения (行く・来る・結婚する) → てている обычно = состояние после действия.`,
+        examples:[
+          {j:'雨が降っています。',r:'Идёт дождь. (прямо сейчас)',n:'процесс'},
+          {j:'彼女は日本に住んでいます。',r:'Она живёт в Японии.',n:'состояние'},
+          {j:'眼鏡をかけた人は田中さんです。',r:'Человек в очках — Танака.',n:'かけている описывает внешность'},
+        ]
+      },
+      {
+        pill:'い・な прилагательные',title:'Спряжение прилагательных',
+        exp:`い-прилагательные (おもしろい、高い、寒い):
+• Отрицание: ～い → ～くない (高い → 高くない)
+• Прошедшее: ～い → ～かった (高い → 高かった)
+• Прош. отриц.: ～い → ～くなかった
+• Перед существительным: не меняется (高い山)
+
+な-прилагательные (静かな、きれいな、便利な):
+• Отрицание: ～じゃない / ～ではない
+• Прошедшее: ～だった
+• Перед сущ.: нужна частица な (静かな場所)
+
+Исключение: いい (хороший) → спрягается как よい:
+• よくない、よかった、よくなかった`,
+        examples:[
+          {j:'この映画はおもしろくなかった。',r:'Этот фильм был неинтересным.',n:'い-adj. прош. отриц.'},
+          {j:'静かな図書館が好きです。',r:'Люблю тихие библиотеки.',n:'な перед существительным'},
+          {j:'今日はよかった！',r:'Сегодня всё было хорошо!',n:'いい → よかった в прошедшем'},
+        ]
+      },
+    ]
+  },
+  {
+    id:2,title:'Genki 1: Желание, возможность, разрешение',sub:'Занятие 2 — уроки 7–12',
+    grammar:[
+      {
+        pill:'～たい',title:'～たい: хочу сделать',
+        exp:`Образование: основа глагола + たい (спрягается как い-прилагательное)
+食べる → 食べたい (хочу есть)
+飲む → 飲みたい (хочу пить)
+
+Объект с たい: обычно можно использовать и が, и を:
+コーヒーが飲みたい ≈ コーヒーを飲みたい
+
+Прошедшее: ～たかった (хотел/а)
+Отрицание: ～たくない (не хочу)
+
+! Нельзя напрямую говорить о желаниях другого человека:
+× 彼は日本に行きたいです。  (говорим о своих выводах)
+✓ 彼は日本に行きたがっています。 (судя по его поведению)`,
+        examples:[
+          {j:'日本に行きたいです。',r:'Хочу поехать в Японию.',n:'свои желания — OK'},
+          {j:'何が食べたいですか？　寿司が食べたいです。',r:'Что хочешь есть? — Хочу суши.',n:''},
+          {j:'子供の頃、医者になりたかった。',r:'В детстве хотела стать врачом.',n:'たかった = хотел/а в прошлом'},
+        ]
+      },
+      {
+        pill:'可能形',title:'Потенциальная форма (можно/умею)',
+        exp:`Образование:
+Группа 1: う → える (書く→書ける、飲む→飲める、話す→話せる)
+Группа 2: る → られる (食べる→食べられる、見る→見られる)
+Неправильные: する→できる、くる→こられる
+
+Объект обычно меняется на が:
+日本語が話せます。— Умею говорить по-японски.
+泳げますか？— Умеете плавать?
+
+できる — универсальная потенциальная форма する, а также «получаться»:
+宿題ができました。— Homework is done / Я справилась с дз.`,
+        examples:[
+          {j:'私はひらがなが読めます。',r:'Умею читать хирагану.',n:'が перед потенциальным глаголом'},
+          {j:'明日は来られませんか？',r:'Не сможете прийти завтра?',n:'来る → 来られる'},
+          {j:'辛いものが食べられません。',r:'Не могу есть острое.',n:''},
+        ]
+      },
+      {
+        pill:'てもいい',title:'～てもいい vs ～てはいけない',
+        exp:`～てもいい: разрешение (можно / разрешаю)
+• ここで写真を撮ってもいいですか？— Можно здесь фотографировать?
+• Ответ: はい、撮ってもいいです。 / いいえ、撮ってはいけません。
+
+～てはいけない / ～てはだめ: запрет (нельзя / запрещено)
+• ここではタバコを吸ってはいけません。
+
+Более мягкий запрет: ～ないほうがいい (лучше не делать)
+• タバコは吸わないほうがいいよ。— Лучше не кури.`,
+        examples:[
+          {j:'ここに座ってもいいですか？',r:'Можно здесь сесть?',n:'просьба разрешения'},
+          {j:'授業中に寝てはいけません。',r:'Нельзя спать на занятиях.',n:'категоричный запрет'},
+          {j:'もう帰ってもいいよ。',r:'Уже можно идти домой.',n:'разговорный стиль'},
+        ]
+      },
+      {
+        pill:'なければならない',title:'～なければならない: должна / обязана',
+        exp:`Образование: отрицательная основа (ない) + ければならない
+食べる → 食べなければならない
+行く → 行かなければならない
+
+Разговорные сокращения:
+～なければならない → ～なきゃ (いけない)
+～ないといけない (чуть мягче)
+
+Прошедшее: ～なければならなかった
+
+Отсутствие необходимости: ～なくてもいい
+宿題をしなくてもいいです。— Необязательно делать дз.`,
+        examples:[
+          {j:'明日、早く起きなければなりません。',r:'Завтра мне нужно встать рано.',n:'формальный стиль'},
+          {j:'毎日練習しなきゃ。',r:'Надо тренироваться каждый день.',n:'разговорное сокращение'},
+          {j:'今日はスーツを着なくてもいい。',r:'Сегодня не обязательно надевать костюм.',n:'нет необходимости'},
+        ]
+      },
+    ]
+  },
+  {
+    id:3,title:'Genki 2: Давать/получать, объяснение, условие',sub:'Занятие 3 — уроки 13–15',
+    grammar:[
+      {
+        pill:'あげる/もらう/くれる',title:'Давать и получать: три глагола',
+        exp:`あげる — я/кто-то даёт ДРУГОМУ (движение «от меня»)
+もらう — я/кто-то получает ОТ другого (движение «ко мне»)
+くれる — другой человек даёт МНЕ (двигение «ко мне», но даёт другой)
+
+Иерархия вежливости:
+• Уважительно: さしあげる (давать выше по статусу)
+• Нейтрально: あげる / もらう / くれる
+• Уважительно к дающему: くださる (вместо くれる)
+• Скромно: いただく (вместо もらう)
+
+！ Японцы не говорят あげる о действиях для себя — только для других.`,
+        examples:[
+          {j:'友達にプレゼントをあげた。',r:'Подарила другу подарок.',n:'я → другой'},
+          {j:'母に本をもらった。',r:'Получила от мамы книгу.',n:'ко мне'},
+          {j:'先生が説明してくれた。',r:'Учитель объяснил (мне / нам).',n:'другой даёт мне действие'},
+        ]
+      },
+      {
+        pill:'てあげる/もらう/くれる',title:'Делать что-то ДЛЯ кого-то',
+        exp:`Те же глаголы после て-формы — для действий:
+
+Vてあげる: делаю что-то ДЛЯ кого-то (иду навстречу другому)
+Vてもらう: прошу кого-то сделать для меня / получаю действие
+Vてくれる: кто-то делает для меня добровольно
+
+！ Vてあげる к вышестоящим звучит грубо — используйте もらう/いただく.
+✗ 先生に教えてあげます。→ ✓ 先生に教えていただきます。`,
+        examples:[
+          {j:'荷物を持ってあげましょうか？',r:'Давайте помогу нести вещи?',n:'предлагаю помощь другому'},
+          {j:'田中さんに教えてもらいました。',r:'Попросила Танаку научить / Танака меня научил.',n:'получаю действие'},
+          {j:'彼氏が料理を作ってくれた。',r:'Парень приготовил еду (для меня).',n:'другой делает для меня'},
+        ]
+      },
+      {
+        pill:'んです',title:'～んです / ～んだ: объяснение и выделение',
+        exp:`んです (= のです в письменном): добавляет объяснительный или эмпатический тон.
+Без んです — нейтральный факт.
+С んです — объяснение, просьба объяснить, удивление, интерес.
+
+Образование: Глагол/い-adj. + んです; な-adj./сущ. + なんです
+
+Использования:
+1. Объяснение (=поэтому): 頭が痛いんです。— (Дело в том, что) у меня болит голова.
+2. Просьба пояснить: どこへ行くんですか？— Куда (же вы) идёте?
+3. Удивление: え、知らなかったんですか？— Ой, вы не знали?`,
+        examples:[
+          {j:'遅れてすみません。電車が遅れたんです。',r:'Простите за опоздание. Электричка задержалась.',n:'объяснение причины'},
+          {j:'どうして泣いているんですか？',r:'Почему вы плачете?',n:'сочувствие + интерес'},
+          {j:'この映画、本当に面白いんですよ！',r:'Этот фильм правда очень интересный!',n:'энтузиазм'},
+        ]
+      },
+      {
+        pill:'たら',title:'～たら: условие и последовательность',
+        exp:`たら образуется от た-формы: ～た → ～たら
+食べた → 食べたら (когда поем / если поем)
+
+Значения:
+1. Последовательность: «когда X произойдёт, то Y» (как только)
+2. Гипотетическое условие: «если бы X, то Y» (нереальное)
+3. Открытие/обнаружение: действие завершилось, и вдруг...
+
+Отличие от と: たら — о разовых ситуациях, と — автоматический результат.
+Отличие от ば: たら чаще для конкретных ситуаций.`,
+        examples:[
+          {j:'家に帰ったら、電話してください。',r:'Когда придёте домой, позвоните.',n:'последовательность'},
+          {j:'お金があったら、世界旅行したい。',r:'Если бы были деньги, объехала бы весь мир.',n:'нереальное условие'},
+          {j:'引き出しを開けたら、手紙があった。',r:'Открыла ящик — а там письмо.',n:'неожиданное открытие'},
+        ]
+      },
+    ]
+  },
+  {
+    id:4,title:'Genki 2: Пассив и каузатив',sub:'Занятие 4 — уроки 16–19',
+    grammar:[
+      {
+        pill:'受身',title:'Пассивная форма (受身): образование',
+        exp:`Группа 1: う → あ + れる (書く→書かれる、飲む→飲まれる、話す→話される)
+Группа 2: る → られる (食べる→食べられる、見る→見られる)
+Неправильные: する→される、くる→こられる
+
+! Форма совпадает с потенциальной у Группы 2 — контекст решает.
+
+Значения пассива в японском:
+1. Прямой: урок сделан → 先生が授業を教えられた (учителя хвалят)
+2. «Пострадавший»: на меня воздействовали → 財布を盗まれた (украли кошелёк, и мне плохо)
+Подлежащее = тот, кто «пострадал».`,
+        examples:[
+          {j:'この小説はたくさんの人に読まれています。',r:'Этот роман читают многие (буквально: читается многими).',n:'прямой пассив'},
+          {j:'雨に降られて、濡れてしまった。',r:'Попал/а под дождь и промок/ла.',n:'«пострадавший» пассив'},
+          {j:'子供の頃、よく母に叱られた。',r:'В детстве меня часто ругала мама.',n:'воздействие на субъект'},
+        ]
+      },
+      {
+        pill:'使役',title:'Каузативная форма (使役): образование',
+        exp:`Группа 1: う → あ + せる (書く→書かせる、飲む→飲ませる)
+Группа 2: る → させる (食べる→食べさせる)
+Неправильные: する→させる、くる→こさせる
+
+Значения:
+1. Заставить / принудить: 子供に野菜を食べさせた。(заставила ребёнка есть овощи)
+2. Позволить / дать возможность: 子供に好きなことをさせた。(позволила делать что хочет)
+
+Объект каузатива:
+• переходный глагол → объект принуждения с に
+• непереходный глагол → с に (часто) или を`,
+        examples:[
+          {j:'社長は社員を残業させた。',r:'Директор заставил сотрудников работать сверхурочно.',n:'принуждение'},
+          {j:'子供に自由に遊ばせてあげた。',r:'Дала ребёнку свободно поиграть.',n:'разрешение'},
+          {j:'心配させてごめんね。',r:'Прости, что заставил/а волноваться.',n:'вызвать состояние'},
+        ]
+      },
+      {
+        pill:'させられる',title:'Каузатив-пассив: «заставили сделать»',
+        exp:`Сочетание каузатива + пассива = «меня заставили сделать X»
+Образование: かせる → かせられる / せさせられる
+
+Группа 1: 書かせる → 書かせられる
+Группа 2: 食べさせる → 食べさせられる
+する → させられる
+
+Всегда выражает нежелание — «пришлось, заставили»
+Часто — жалоба или описание неприятной ситуации.`,
+        examples:[
+          {j:'上司に残業させられた。',r:'Начальник заставил работать сверхурочно.',n:'нежелательное принуждение'},
+          {j:'授業で長い文章を暗記させられた。',r:'На уроке заставили заучить длинный текст.',n:''},
+          {j:'嫌いなものを食べさせられた。',r:'Меня заставили есть то, что не нравится.',n:''},
+        ]
+      },
+      {
+        pill:'ば・なら',title:'Условия: ば и なら',
+        exp:`～ば: если (логическое/общее условие)
+• Глагол: う → えば (行く→行けば、飲む→飲めば)
+• い-adj: ～い → ければ (高い→高ければ)
+• な-adj/сущ: ～なら
+
+～なら: «если предположить, что; раз уж»
+Указывает на то, что условие уже принято как факт или предположение.
+Часто реакция на слова собеседника.
+
+Различие:
+• ば — чисто логическое: 春になれば、花が咲く。
+• なら — на основе информации: 日本に行くなら、京都もどうぞ。`,
+        examples:[
+          {j:'もし時間があれば、来てください。',r:'Если будет время, приходите.',n:'ば — логическое условие'},
+          {j:'日本語を勉強しているなら、この本がいいですよ。',r:'Раз изучаете японский, вот хорошая книга.',n:'なら — реакция на информацию'},
+          {j:'安ければ買います。',r:'Если дёшево, куплю.',n:'い-adj. + ければ'},
+        ]
+      },
+    ]
+  },
+  {
+    id:5,title:'Genki 2: 敬語 и предположение',sub:'Занятие 5 — уроки 20–23',
+    grammar:[
+      {
+        pill:'敬語',title:'Уровни вежливости: 尊敬語 / 謙譲語',
+        exp:`Три уровня:
+丁寧語 (тэйнэйго) — вежливый нейтральный (～ます/です)
+尊敬語 (сонкэйго) — почтительный к собеседнику/теме
+謙譲語 (кэндзёго) — скромный о себе
+
+Ключевые пары:
+い る → いらっしゃる (уважит.) / おる (скромн.)
+言 う → おっしゃる (уважит.) / 申す (скромн.)
+する → なさる (уважит.) / いたす (скромн.)
+食べる/飲む → 召し上がる (уважит.) / いただく (скромн.)
+行く/来る → いらっしゃる (уважит.) / まいる (скромн.)
+もらう → ー / いただく (скромн.)
+あげる → ー / さしあげる (скромн.)
+くれる → くださる (уважит.) / ー`,
+        examples:[
+          {j:'先生はどこにいらっしゃいますか？',r:'Где находится сенсей? (почтительно)',n:'いる → いらっしゃる'},
+          {j:'私は田中と申します。',r:'Меня зовут Танака. (скромно)',n:'言う → 申す'},
+          {j:'何をお飲みになりますか？',r:'Что вы будете пить? (почтительно)',n:'お+глагол+になる — форма уважения'},
+        ]
+      },
+      {
+        pill:'ようだ・らしい・そうだ',title:'Предположение: три способа',
+        exp:`～ようだ / みたいだ: кажется, похоже на (основа — личное наблюдение)
+〈форма〉 ようだ — письменный/формальный
+〈форма〉 みたいだ — разговорный
+
+～らしい: по всей видимости (основа — чужая информация, слухи)
+〈форма〉 らしい — «говорят, что...» / «судя по признакам»
+
+～そうだ: ДВА значения!!!
+1. Выглядит так, будто: Vます-основа / Adj-основа + そうだ (= по виду)
+   おいしそう！— Выглядит вкусно!
+2. Слышал/сказали что: plain form + そうだ (= пересказ)
+   雨が降るそうです。— Говорят, будет дождь.`,
+        examples:[
+          {j:'彼は疲れているようだ。',r:'Похоже, он устал. (я вижу)',n:'личное наблюдение'},
+          {j:'来週、試験があるらしい。',r:'Говорят, на следующей неделе экзамен.',n:'чужая информация'},
+          {j:'このケーキ、おいしそう！',r:'Этот торт выглядит вкусно!',n:'そうだ от прилагательного = по виду'},
+          {j:'田中さんは来ないそうです。',r:'Говорят, Танака не придёт.',n:'そうだ от plain form = пересказ'},
+        ]
+      },
+    ]
+  },
+  {
+    id:6,title:'New Approach: Аспектуальные て-формы',sub:'Занятие 6 — первые паттерны N3',
+    grammar:[
+      {
+        pill:'てしまう',title:'～てしまう: завершить / к сожалению',
+        exp:`Два значения, зависят от контекста:
+1. Завершение действия (полностью сделал/а):
+   宿題をしてしまいました。— Закончила домашнее задание.
+2. Сожаление / непреднамеренность:
+   財布を忘れてしまった。— К несчастью, забыла кошелёк.
+
+Разговорные формы: ～てしまう → ～ちゃう / ～ちゃった
+食べてしまった → 食べちゃった (разговорная)
+Выражает и завершение, и сожаление.`,
+        examples:[
+          {j:'全部食べてしまった。',r:'Всё съела (уже; к сожалению).',n:'контекст определяет оттенок'},
+          {j:'大事なメールを消しちゃった。',r:'Случайно удалила важное письмо.',n:'разговорная форма + сожаление'},
+          {j:'もう読んでしまいましたか？',r:'Вы уже дочитали?',n:'завершённость действия'},
+        ]
+      },
+      {
+        pill:'ておく',title:'～ておく: сделать заранее / оставить так',
+        exp:`Значения:
+1. Подготовительное действие: сделать X заранее, пока есть возможность
+   パーティーの前に部屋を掃除しておきました。
+2. Оставить в существующем состоянии (намеренно не менять):
+   窓を開けておいてください。— Оставьте окно открытым.
+
+Разговорная форма: ておく → とく / どく
+準備しておく → 準備しとく (разговорная)`,
+        examples:[
+          {j:'旅行の前にホテルを予約しておいた。',r:'До поездки заранее забронировала отель.',n:'подготовка'},
+          {j:'メモを取っておいたほうがいいよ。',r:'Лучше записать (на будущее).',n:''},
+          {j:'冷蔵庫に入れといて！',r:'Убери в холодильник! (и пусть там остаётся)',n:'разговорное とく'},
+        ]
+      },
+      {
+        pill:'てみる',title:'～てみる: попробовать сделать',
+        exp:`Значение: попробовать что-то сделать и посмотреть, что выйдет
+(пробное, исследовательское действие)
+
+Образование: て-форма + みる (как «попробовать посмотреть»)
+
+Часто используется:
+• чтобы предложить попробовать что-то новое
+• говоря о первом опыте в чём-то`,
+        examples:[
+          {j:'この料理を食べてみてください。',r:'Попробуйте это блюдо.',n:'приглашение попробовать'},
+          {j:'日本語で話してみましょう！',r:'Попробуем поговорить по-японски!',n:''},
+          {j:'新しいカフェに行ってみたい。',r:'Хочу сходить в новое кафе (посмотреть).',n:''},
+        ]
+      },
+      {
+        pill:'ていく・てくる',title:'～ていく / ～てくる: изменение во времени',
+        exp:`ていく:
+1. Сделать и уйти (уходя выполнить действие)
+   傘を持っていってね。— Возьми зонт (и иди).
+2. Изменение, движущееся в будущее / прочь:
+   これからも日本語が上手になっていくよ。
+
+てくる:
+1. Прийти, сделав что-то (по пути выполнить действие)
+   コンビニで買ってきました。— Сходила в магазин и купила.
+2. Изменение, приближающееся к настоящему / началось в прошлом:
+   最近、気温が上がってきた。— Температура стала расти.`,
+        examples:[
+          {j:'昼ご飯を食べてきました。',r:'(Сходила и) пообедала.',n:'てくる = совершила действие и вернулась'},
+          {j:'日本語がだんだんわかってきた！',r:'Японский постепенно начинает доходить!',n:'изменение к настоящему'},
+          {j:'これから寒くなっていくね。',r:'Будет становиться всё холоднее.',n:'изменение в будущее'},
+        ]
+      },
+    ]
+  },
+  {
+    id:7,title:'Ревизия: Genki 1–2 + New Approach',sub:'Занятие 7 — повторение и тестирование',
+    grammar:[
+      {
+        pill:'Повторение',title:'Ключевые паттерны для ревизии',
+        exp:`Это занятие — для проверки, а не для новой грамматики.
+Используй тест для диагностики слабых мест.
+
+Чаще всего путают:
+1. は vs が (особенно в придаточных и с потенциалом)
+2. てあげる vs てくれる vs てもらう
+3. ようだ vs らしい vs そうだ (1-е значение)
+4. Пассив vs потенциал у группы 2 (形が同じ)
+5. ～たら vs ～と vs ～ば — условия
+
+Рекомендация: пройди тест «Смешанный N4» и проанализируй ошибки.`,
+        examples:[
+          {j:'先生に褒められた vs 先生が褒めてくれた',r:'Меня похвалили (пассив) vs Учитель похвалил меня (くれる)',n:'одно событие, разный фокус'},
+          {j:'雨が降ると vs 雨が降ったら vs 雨が降れば',r:'と=автоматически, たら=когда/если конкретно, ば=логически',n:'условия сравнение'},
+        ]
+      },
+    ]
+  },
+  {
+    id:8,title:'New Approach: Ограничение и параллельность',sub:'Занятие 8 — паттерны N3',
+    grammar:[
+      {
+        pill:'ばかり・だけ・しか',title:'Ограничение: три способа сказать «только»',
+        exp:`～だけ: только, именно столько (нейтрально)
+これだけでいいです。— Только этого достаточно.
+
+～ばかり: только (всё время), ничего кроме; только что сделал/а
+甘いものばかり食べている。— Ест только сладкое.
+今来たばかりです。— Только что пришла.
+
+～しか～ない: ничего, кроме / всего лишь (акцент на недостаточности)
+Всегда с отрицанием! 千円しかない。— Есть всего тысяча иен.
+
+Сравнение:
+だけ — нейтральное ограничение
+ばかり — эксклюзивность, нередко с осуждением или эмоцией
+しか～ない — мало, недостаточно (всегда с отрицанием)`,
+        examples:[
+          {j:'水だけ飲みました。',r:'Выпила только воду. (нейтрально)',n:'だけ'},
+          {j:'ゲームばかりしている。',r:'Всё время играет в игры. (с неодобрением)',n:'ばかり'},
+          {j:'百円しかありません。',r:'Есть всего сто иен. (маловато)',n:'しか + отрицание'},
+        ]
+      },
+      {
+        pill:'ながら',title:'～ながら: делать одновременно',
+        exp:`Образование: Vます-основа + ながら
+食べながら (пока ест), 歩きながら (пока идёт)
+
+Значение: два действия выполняются одновременно одним субъектом.
+Главное (фокус) — второе действие.
+音楽を聴きながら勉強します。— Занимаюсь, слушая музыку. (фокус = занятие)
+
+！Оба действия — один субъект! Разные субъекты → нельзя.
+！Субъект не может меняться между частями.
+
+Нюанс ながら для противопоставления (хотя):
+知っていながら、言わなかった。— Знала, но не сказала.`,
+        examples:[
+          {j:'コーヒーを飲みながら、新聞を読む。',r:'Читаю газету, попивая кофе.',n:'два действия одновременно'},
+          {j:'歩きながらスマホを見るのは危ない。',r:'Опасно смотреть в телефон на ходу.',n:''},
+          {j:'知りながら黙っていた。',r:'Знал/а, но молчал/а. (противопоставление)',n:'ながら = «хотя»'},
+        ]
+      },
+      {
+        pill:'たまま',title:'～たまま: оставаясь в состоянии',
+        exp:`Образование: た-форма + まま
+窓を開けたまま (окно осталось открытым)
+Adj: 静かなまま、大きいまま
+
+Значение: действие X произошло, и состояние X сохраняется (не изменилось).
+Часто — что-то сделано «и так оставлено», без намерения менять.
+
+Важно: это «застывшее состояние» после действия.
+靴を履いたまま入らないで。— Не входи в обуви. (оставаясь обутым)`,
+        examples:[
+          {j:'電気をつけたまま寝てしまった。',r:'Уснула, оставив свет включённым.',n:'состояние сохранилось'},
+          {j:'服を着たままお風呂に入った。',r:'Залезла в ванну прямо в одежде.',n:''},
+          {j:'昔のままですね。',r:'Всё такой же, как раньше.',n:'まま без глагола = «как было»'},
+        ]
+      },
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════
+// QUIZ DATA  (40 questions, sessions 1–8)
+// ═══════════════════════════════════════════════════
+const QD=[
+  // Session 1 — Particles & て-form
+  {id:1,ses:1,q:'私＿学生です。',opts:['は','が','を','に'],a:0,exp:'は — маркер темы: говорим «о ком»'},
+  {id:2,ses:1,q:'だれ＿来ましたか？',opts:['が','は','を','に'],a:0,exp:'が — «кто именно?» — всегда が в ответе на だれ'},
+  {id:3,ses:1,q:'図書館＿勉強します。',opts:['で','に','を','が'],a:0,exp:'で — место действия (где что-то делается)'},
+  {id:4,ses:1,q:'「高い」の否定形は？',opts:['高くない','高じゃない','高でない','高なくない'],a:0,exp:'い-прилагательные: ～い → ～くない'},
+  {id:5,ses:1,q:'「食べる」のて形は？',opts:['食べて','食べいて','食べって','食べにて'],a:0,exp:'Группа 2 (る-глаголы): る → て'},
+  // Session 2 — たい, potential, permission
+  {id:6,ses:2,q:'日本語＿話せます。',opts:['が','を','に','は'],a:0,exp:'Потенциальная форма часто требует が вместо を'},
+  {id:7,ses:2,q:'ここで写真を撮っ＿いいですか？',opts:['ても','では','には','しか'],a:0,exp:'てもいい — просить разрешения'},
+  {id:8,ses:2,q:'授業中に寝＿いけません。',opts:['ては','ても','てに','てが'],a:0,exp:'てはいけない — запрет'},
+  {id:9,ses:2,q:'「飲む」の可能形は？',opts:['飲める','飲まれる','飲ませる','飲もう'],a:0,exp:'Группа 1: む → める (потенциал)'},
+  {id:10,ses:2,q:'早く起き＿なりません。',opts:['なければ','たくて','てでも','ながら'],a:0,exp:'なければならない — должна/нужно'},
+  // Session 3 — give/receive
+  {id:11,ses:3,q:'先生が説明し＿。(учитель → мне)',opts:['てくれた','てあげた','てもらった','ておいた'],a:0,exp:'くれる: другой делает для меня'},
+  {id:12,ses:3,q:'田中さんに教え＿。(я попросила, и она научила)',opts:['てもらった','てくれた','てあげた','てしまった'],a:0,exp:'もらう: я получаю действие (просила или нет — неважно)'},
+  {id:13,ses:3,q:'友達にプレゼントを＿。(я → другу)',opts:['あげた','もらった','くれた','させた'],a:0,exp:'あげる: я даю другому'},
+  {id:14,ses:3,q:'遅れてすみません。電車が遅れた＿です。',opts:['ん','よ','ね','の'],a:0,exp:'んです — объяснение причины своего поведения'},
+  {id:15,ses:3,q:'家に帰っ＿、電話してください。',opts:['たら','ば','なら','と'],a:0,exp:'たら — «когда вернётесь»: конкретное условие/последовательность'},
+  // Session 4 — passive, causative
+  {id:16,ses:4,q:'財布を盗ま＿。(у меня украли)',opts:['れた','せた','させた','られた'],a:0,exp:'盗む (Гр.1): む → まれる (пассив)'},
+  {id:17,ses:4,q:'上司に残業さ＿た。(заставили)',opts:['せられ','れられ','させ','られ'],a:0,exp:'させられる — каузатив-пассив (заставили)'},
+  {id:18,ses:4,q:'春になれ＿、花が咲く。',opts:['ば','たら','なら','と'],a:0,exp:'ば — логическое условие, универсальное правило'},
+  {id:19,ses:4,q:'「書く」の受身形は？',opts:['書かれる','書ける','書かせる','書こう'],a:0,exp:'Группа 1: く → かれる (пассив)'},
+  {id:20,ses:4,q:'日本語を勉強している＿、この本がいいですよ。',opts:['なら','たら','ば','と'],a:0,exp:'なら — «раз уж ты изучаешь» (реакция на информацию)'},
+  // Session 5 — 敬語, ようだ/らしい/そうだ
+  {id:21,ses:5,q:'先生はどこに＿か？(почтительно)',opts:['いらっしゃいます','おります','います','いります'],a:0,exp:'いらっしゃる — почтительная форма いる/来る/行く'},
+  {id:22,ses:5,q:'私は田中と＿します。(скромно)',opts:['申','言','おっしゃ','いらっしゃ'],a:0,exp:'申す (もうす) — скромная форма 言う'},
+  {id:23,ses:5,q:'このケーキ、おいし＿！(по виду вкусно)',opts:['そう','らしい','ようだ','みたい'],a:0,exp:'Adj-основа + そう = «выглядит так»; おいしそう!'},
+  {id:24,ses:5,q:'来週、試験がある＿。(говорят)',opts:['らしい','ようだ','そうだ(виду)','みたい'],a:0,exp:'らしい — слухи/чужая информация/характерные признаки'},
+  {id:25,ses:5,q:'彼は疲れている＿だ。(я вижу)',opts:['よう','らしい','そう','はず'],a:0,exp:'ようだ — на основе личного наблюдения'},
+  // Session 6 — てしまう/ておく/てみる
+  {id:26,ses:6,q:'大事なメールを消し＿た。(к сожалению)',opts:['てしまっ','ておい','てみ','てい'],a:0,exp:'てしまう — непреднамеренность / сожаление о завершённом'},
+  {id:27,ses:6,q:'パーティーの前に部屋を掃除し＿。(заранее)',opts:['ておいた','てしまった','てみた','ていた'],a:0,exp:'ておく — подготовительное действие'},
+  {id:28,ses:6,q:'この料理を食べ＿てください。(попробуйте)',opts:['てみ','てしまっ','てお','てい'],a:0,exp:'てみる — попробовать сделать'},
+  {id:29,ses:6,q:'コンビニで買っ＿ました。(сходила и купила)',opts:['てき','ていき','ておき','てしまい'],a:0,exp:'てくる — совершить действие и вернуться'},
+  {id:30,ses:6,q:'最近、気温が上がっ＿た。(начало подниматься)',opts:['てき','ていき','てみ','てお'],a:0,exp:'てくる — изменение, приближающееся к настоящему'},
+  // Session 7 — Revision mixed
+  {id:31,ses:7,q:'「先生に褒められた」と「先生が褒めてくれた」の違いは？',opts:['пассив vs фокус на добрый жест','разные времена','разные субъекты','одинаковые'],a:0,exp:'褒められた — нейтральный пассив; 褒めてくれた — акцент на благодарность'},
+  {id:32,ses:7,q:'何回も電話し＿、やっと繋がった。(пробовала)',opts:['てみて','てしまって','ておいて','てきて'],a:0,exp:'てみる — многократные попытки'},
+  {id:33,ses:7,q:'友達に宿題を手伝っ＿。(попросила помочь)',opts:['てもらった','てあげた','てくれた','させた'],a:0,exp:'もらう: я получила помощь (просьба или нет)'},
+  {id:34,ses:7,q:'雨が降る＿、試合は中止になる。(автоматически)',opts:['と','たら','ば','なら'],a:0,exp:'と — автоматический/неизбежный результат'},
+  {id:35,ses:7,q:'「する」の尊敬語は？',opts:['なさる','いたす','される','させる'],a:0,exp:'なさる — почтительная форма する'},
+  // Session 8 — ばかり/だけ/しか/ながら/たまま
+  {id:36,ses:8,q:'千円＿ありません。(маловато)',opts:['しか','ばかり','だけ','ほど'],a:0,exp:'しか...ない — «всего лишь, недостаточно» (всегда с отрицанием)'},
+  {id:37,ses:8,q:'甘いもの＿食べている。(только сладкое, с неодобрением)',opts:['ばかり','しか','だけ','ながら'],a:0,exp:'ばかり — эксклюзивность с оттенком осуждения/усталости'},
+  {id:38,ses:8,q:'音楽を聴き＿勉強します。(одновременно)',opts:['ながら','たまま','てから','ばかり'],a:0,exp:'ながら — два действия одновременно, один субъект'},
+  {id:39,ses:8,q:'電気をつけ＿寝てしまった。(свет остался гореть)',opts:['たまま','ながら','てしまって','てから'],a:0,exp:'たまま — состояние сохраняется после действия'},
+  {id:40,ses:8,q:'これ＿でいいです。(только этого достаточно — нейтрально)',opts:['だけ','しか','ばかり','ほど'],a:0,exp:'だけ — нейтральное ограничение'},
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+function loadState(){
+  try{return JSON.parse(localStorage.getItem('jpState')||'null');}catch{return null;}
+}
+function saveState(){localStorage.setItem('jpState',JSON.stringify(STATE));}
+
+const DEFAULT_STATE={
+  kp:{},          // kanji progress: id → {interval,ease,due,status}
+  lp:{},          // lesson progress: id → {done, score}
+  streak:{last:'',count:0},
+  totalReviews:0,
+  quizHistory:[],
+};
+
+let STATE=loadState()||JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+// ═══════════════════════════════════════════════════
+// SRS ALGORITHM
+// ═══════════════════════════════════════════════════
+function getKCard(id){
+  return STATE.kp[id]||{interval:1,ease:2.5,due:0,status:'new'};
+}
+function reviewCard(id,rating){
+  // rating: 0=again,1=hard,2=good,3=easy
+  let c=getKCard(id);
+  const now=Date.now();
+  if(rating===0){c.interval=1;c.ease=Math.max(1.3,c.ease-0.2);}
+  else if(rating===1){c.interval=Math.max(1,Math.round(c.interval*1.2));c.ease=Math.max(1.3,c.ease-0.15);}
+  else if(rating===2){c.interval=c.status==='new'?1:Math.max(1,Math.round(c.interval*c.ease));}
+  else{c.interval=c.status==='new'?4:Math.max(1,Math.round(c.interval*c.ease*1.3));c.ease+=0.1;}
+  c.due=now+c.interval*86400000;
+  c.status='review';
+  STATE.kp[id]=c;
+  STATE.totalReviews++;
+  saveState();
+}
+function getDue(){
+  const now=Date.now();
+  return KD.filter(k=>{const c=getKCard(k.id);return c.status==='review'&&c.due<=now;});
+}
+function getNew(){return KD.filter(k=>getKCard(k.id).status==='new');}
+function getLearned(){return KD.filter(k=>{const c=getKCard(k.id);return c.status==='review'&&c.interval>=7;});}
+
+function updateStreak(){
+  const today=new Date().toISOString().slice(0,10);
+  if(STATE.streak.last===today)return;
+  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  STATE.streak.count=STATE.streak.last===yesterday?STATE.streak.count+1:1;
+  STATE.streak.last=today;
+  saveState();
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+let currentView='home';
+function showView(v){
+  if(v===currentView&&v!=='kanji')return;
+  currentView=v;
+  // Hide lesson detail
+  document.getElementById('vld').classList.remove('on');
+  document.getElementById('app-scroll').style.display='block';
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(el=>el.classList.remove('on'));
+  const el=document.getElementById('v-'+v);
+  if(el){el.classList.add('on');el.scrollTop=0;}
+  const nb=document.getElementById('nb-'+v);
+  if(nb)nb.classList.add('on');
+  document.getElementById('app-scroll').scrollTop=0;
+  if(tg?.BackButton){tg.BackButton.hide();}
+  if(v==='home')renderHome();
+  if(v==='lessons')renderLessons();
+  if(v==='kanji')renderKanjiStart();
+  if(v==='test')renderTestSelect();
+}
+
+function showLessonDetail(id){
+  const les=LESSONS.find(l=>l.id===id);
+  if(!les)return;
+  document.getElementById('app-scroll').style.display='none';
+  const vld=document.getElementById('vld');
+  vld.classList.add('on');
+  document.getElementById('ld-title').textContent=les.title;
+  document.getElementById('ld-sub').textContent=les.sub;
+  document.getElementById('ld-body').innerHTML=buildLessonBody(les,id);
+  if(tg?.BackButton){tg.BackButton.show();tg.BackButton.onClick(backFromLesson);}
+  // Mark lesson as opened
+  if(!STATE.lp[id])STATE.lp[id]={done:false,score:0};
+  STATE.lp[id].done=true;
+  saveState();
+  haptic();
+}
+function backFromLesson(){
+  document.getElementById('app-scroll').style.display='block';
+  document.getElementById('vld').classList.remove('on');
+  if(tg?.BackButton)tg.BackButton.hide();
+  renderLessons();
+}
+
+// ═══════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════
+function renderHome(){
+  updateStreak();
+  document.getElementById('streak-num').textContent=STATE.streak.count;
+  const due=getDue().length, newK=getNew().length, learned=getLearned().length;
+  document.getElementById('st-due').textContent=due;
+  document.getElementById('st-done').textContent=learned;
+  const doneLes=Object.values(STATE.lp).filter(l=>l.done).length;
+  document.getElementById('st-les').textContent=`${doneLes}/8`;
+  const pct=Math.round((learned/KD.length)*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-new').textContent=newK;
+  document.getElementById('prog-learn').textContent=KD.length-newK-learned;
+  document.getElementById('prog-rev').textContent=learned;
+  const bb=document.getElementById('home-due-banner');
+  if(due>0){
+    bb.innerHTML=`<div class="due-b"><div class="due-info"><div class="due-num">${due}</div><div class="due-lbl">кандзи к повторению сегодня</div></div><button class="due-go" onclick="startKanjiSession()">Повторить</button></div>`;
+  } else {
+    bb.innerHTML=`<div class="card" style="text-align:center;color:var(--hint);font-size:14px;">✅ На сегодня всё повторено!</div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// LESSONS
+// ═══════════════════════════════════════════════════
+function renderLessons(){
+  const container=document.getElementById('les-list');
+  container.innerHTML=LESSONS.map(l=>{
+    const prog=STATE.lp[l.id];
+    const done=prog&&prog.done;
+    const numCls=done?'les-num done':'les-num';
+    const icon=done?'✓':l.id;
+    return `<div class="card-row" onclick="showLessonDetail(${l.id});haptic()">
+      <div class="${numCls}">${icon}</div>
+      <div class="les-info">
+        <div class="les-t">${l.title}</div>
+        <div class="les-s">${l.sub}</div>
+      </div>
+      <div class="les-arr">›</div>
+    </div>`;
+  }).join('');
+}
+
+function buildLessonBody(les,id){
+  const accordion=les.grammar.map((g,i)=>`
+    <div class="gr-item">
+      <div class="gr-head" onclick="toggleGr(${id},${i})">
+        <span class="gr-pill">${g.pill}</span>
+        <span class="gr-t">${g.title}</span>
+        <span class="gr-arr" id="garr-${id}-${i}">›</span>
+      </div>
+      <div class="gr-body" id="gbody-${id}-${i}">
+        <div class="gr-exp">${g.exp}</div>
+        ${g.examples.map(e=>`<div class="ex"><div class="ex-j">${e.j}</div><div class="ex-r">${e.r}</div>${e.n?`<div class="ex-n">${e.n}</div>`:''}</div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  const sesQuiz=QD.filter(q=>q.ses===id);
+  const btnHtml=sesQuiz.length>0?`<div style="padding:16px 0 0"><button class="btn" onclick="startSessionQuiz(${id})">📝 Тест по уроку ${id} (${sesQuiz.length} вопросов)</button></div>`:'';
+
+  return `<div>${accordion}</div>${btnHtml}`;
+}
+
+function toggleGr(lid,gid){
+  const body=document.getElementById(`gbody-${lid}-${gid}`);
+  const arr=document.getElementById(`garr-${lid}-${gid}`);
+  body.classList.toggle('o');
+  arr.classList.toggle('o');
+  haptic();
+}
+
+// ═══════════════════════════════════════════════════
+// KANJI SRS
+// ═══════════════════════════════════════════════════
+let kSession=[];let kIdx=0;let kFlipped=false;
+
+function renderKanjiStart(){
+  const due=getDue();const newK=getNew().slice(0,10);
+  const total=due.length+newK.length;
+  document.getElementById('kanji-main').innerHTML=`
+    <div class="kanji-types" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div class="card" style="text-align:center;"><div style="font-size:26px;font-weight:700;color:var(--red)">${due.length}</div><div style="font-size:11px;color:var(--hint)">к повторению</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:26px;font-weight:700;color:var(--btn)">${newK.length}</div><div style="font-size:11px;color:var(--hint)">новых (до 10)</div></div>
+    </div>
+    ${total>0?`<button class="btn" onclick="startKanjiSession()">▶ Начать сессию (${total} карточек)</button>`:`<div class="card" style="text-align:center;padding:24px;color:var(--hint);">🎉 Все повторены! Загляни завтра.</div>`}
+    <div class="div"></div>
+    <div class="sec-label">Все кандзи месяца 1 (${KD.length})</div>
+    ${KD.map(k=>{
+      const c=getKCard(k.id);
+      const badge=c.status==='new'?'new':(c.interval>=7?'✓':'~');
+      const bc=c.status==='new'?'var(--btn)':(c.interval>=7?'var(--green)':'var(--orange)');
+      return `<div class="card-row" style="cursor:default;padding:10px 14px;">
+        <div style="font-size:28px;width:40px;text-align:center;font-family:'Hiragino Mincho ProN',serif;">${k.k}</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:13px;">${k.m}</div><div style="font-size:11px;color:var(--hint)">${k.kun?'訓:'+k.kun+' ':''} 音:${k.on}</div></div>
+        <div style="font-size:11px;font-weight:700;color:${bc};">${badge}</div>
+      </div>`;
+    }).join('')}`;
+}
+
+function startKanjiSession(){
+  const due=getDue();const newK=getNew().slice(0,10);
+  kSession=[...due,...newK];
+  if(kSession.length===0){showView('kanji');return;}
+  kSession=shuffle(kSession);
+  kIdx=0;kFlipped=false;
+  showView('home');
+  // Switch to kanji view content
+  currentView='kanji';
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(el=>el.classList.remove('on'));
+  document.getElementById('v-kanji').classList.add('on');
+  document.getElementById('nb-kanji').classList.add('on');
+  renderKanjiCard();
+  updateStreak();haptic();
+}
+
+function renderKanjiCard(){
+  if(kIdx>=kSession.length){renderKanjiDone();return;}
+  const k=kSession[kIdx];
+  const c=getKCard(k.id);
+  const total=kSession.length;
+  const pct=Math.round((kIdx/total)*100);
+  const intervals=['1д','2д','7д','14д'];
+  document.getElementById('kanji-main').innerHTML=`
+    <div class="k-counter">Карточка ${kIdx+1} из ${total}</div>
+    <div class="k-prog"><div class="k-prog-f" style="width:${pct}%"></div></div>
+    <div class="kc-wrap" id="kc-wrap" onclick="flipKanji()">
+      <div class="kc-inner" id="kc-inner">
+        <div class="kf">
+          <div class="k-char">${k.k}</div>
+          <div class="k-tap">Нажми, чтобы перевернуть</div>
+        </div>
+        <div class="kb">
+          <div class="k-meaning">${k.m}</div>
+          <div class="k-reads">
+            <div class="reading-block"><div class="k-rl">訓読み</div><div class="k-rv">${k.kun||'—'}</div></div>
+            <div class="reading-block"><div class="k-rl">音読み</div><div class="k-rv">${k.on}</div></div>
+          </div>
+          <div class="k-exs">${k.ex.map(e=>`<div class="k-ex-row">${e}</div>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+    <div class="tap-hint" id="srs-hint" style="display:none;">Насколько легко вспомнил/а?</div>
+    <div class="srs-row" id="srs-btns" style="display:none;">
+      <button class="sb sa" onclick="rate(0)"><span>もう一度</span><span class="iv">1д</span></button>
+      <button class="sb sh" onclick="rate(1)"><span>Трудно</span><span class="iv">~${Math.max(1,Math.round((c.interval||1)*1.2))}д</span></button>
+      <button class="sb sg" onclick="rate(2)"><span>Понял/а</span><span class="iv">~${c.status==='new'?1:Math.max(1,Math.round((c.interval||1)*c.ease))}д</span></button>
+      <button class="sb se" onclick="rate(3)"><span>Легко</span><span class="iv">~${c.status==='new'?4:Math.max(1,Math.round((c.interval||1)*c.ease*1.3))}д</span></button>
+    </div>`;
+  kFlipped=false;
+}
+
+function flipKanji(){
+  if(kFlipped)return;
+  kFlipped=true;
+  document.getElementById('kc-inner').classList.add('flip');
+  setTimeout(()=>{
+    document.getElementById('srs-hint').style.display='block';
+    document.getElementById('srs-btns').style.display='grid';
+  },250);
+  haptic();
+}
+
+function rate(r){
+  if(!kFlipped)return;
+  reviewCard(kSession[kIdx].id,r);
+  haptic(r===0?'heavy':r===3?'light':'medium');
+  kIdx++;
+  setTimeout(()=>renderKanjiCard(),150);
+}
+
+function renderKanjiDone(){
+  document.getElementById('kanji-main').innerHTML=`
+    <div class="res">
+      <div class="res-em">🎴</div>
+      <div class="res-sc">${kSession.length}</div>
+      <div class="res-lb">карточек пройдено</div>
+      <div class="res-msg">Отлично! Следующее повторение — в соответствии с вашими оценками.</div>
+      <button class="btn" onclick="renderKanjiStart()">К списку кандзи</button>
+      <button class="btn-sec" onclick="showView('home')">На главную</button>
+    </div>`;
+  hapticNotify('success');
+}
+
+// ═══════════════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════════════
+let qSession=[];let qIdx=0;let qAnswered=false;let qScore=0;
+
+function renderTestSelect(){
+  document.getElementById('test-main').innerHTML=`
+    <div class="page-h">Тесты</div>
+    <div class="page-s">Проверь грамматику Месяца 1</div>
+    <div class="sec-label" style="margin-top:4px">Выбери тип теста</div>
+    <div class="qtype" onclick="startQuiz('all',20)">
+      <div class="qtype-icon">🔀</div>
+      <div><div class="qtype-t">Смешанный N4 (20 вопросов)</div><div class="qtype-s">Все темы месяца 1</div></div>
+    </div>
+    <div class="qtype" onclick="startQuiz('all',10)">
+      <div class="qtype-icon">⚡</div>
+      <div><div class="qtype-t">Быстрый тест (10 вопросов)</div><div class="qtype-s">Случайная выборка</div></div>
+    </div>
+    ${[1,2,3,4,5,6,7,8].map(i=>{
+      const les=LESSONS.find(l=>l.id===i);
+      const cnt=QD.filter(q=>q.ses===i).length;
+      return `<div class="qtype" onclick="startSessionQuiz(${i})">
+        <div class="qtype-icon">${['📝','⚡','🎁','🔄','🎌','✨','🔁','⚖️'][i-1]}</div>
+        <div><div class="qtype-t">Урок ${i}: ${les.title.split(':')[1]?.trim()||les.title}</div><div class="qtype-s">${cnt} вопросов</div></div>
+      </div>`;
+    }).join('')}`;
+}
+
+function startSessionQuiz(sesId){
+  const qs=QD.filter(q=>q.ses===sesId);
+  beginQuiz(shuffle([...qs]));
+  haptic();
+}
+function startQuiz(type,n){
+  let pool=[...QD];
+  if(type!=='all'){pool=pool.filter(q=>q.ses===parseInt(type));}
+  beginQuiz(shuffle(pool).slice(0,n));
+  haptic();
+}
+function beginQuiz(questions){
+  qSession=questions;qIdx=0;qAnswered=false;qScore=0;
+  renderQuestion();
+}
+function renderQuestion(){
+  if(qIdx>=qSession.length){renderQuizResult();return;}
+  const q=qSession[qIdx];
+  const pct=Math.round((qIdx/qSession.length)*100);
+  const les=LESSONS.find(l=>l.id===q.ses);
+  document.getElementById('test-main').innerHTML=`
+    <div class="qz-prog"><div class="qz-prog-f" style="width:${pct}%"></div></div>
+    <div style="font-size:11px;color:var(--hint);margin-bottom:12px;">${qIdx+1} / ${qSession.length} · Урок ${q.ses}</div>
+    <div class="qz-q">Выберите правильный вариант:</div>
+    <div style="font-size:20px;font-weight:700;margin-bottom:6px;font-family:'Hiragino Mincho ProN',serif;padding:14px;background:var(--bg2);border-radius:var(--r-sm);letter-spacing:.05em;">${q.q}</div>
+    <div style="height:12px;"></div>
+    <div class="qz-opts">${q.opts.map((o,i)=>`<button class="qo" id="opt-${i}" onclick="answerQ(${i})">${o}</button>`).join('')}</div>
+    <div class="qz-exp" id="qz-exp">💡 ${q.exp}</div>
+    <button class="qz-next" id="qz-next" onclick="nextQ()">${qIdx+1<qSession.length?'Следующий вопрос →':'Результат →'}</button>`;
+  qAnswered=false;
+}
+function answerQ(i){
+  if(qAnswered)return;qAnswered=true;
+  const q=qSession[qIdx];
+  const correct=q.a===i;
+  if(correct){qScore++;hapticNotify('success');}else{hapticNotify('error');}
+  q.opts.forEach((_,j)=>{
+    const el=document.getElementById(`opt-${j}`);
+    if(j===q.a)el.classList.add('cor');
+    else if(j===i&&!correct)el.classList.add('wrg');
+    else if(j!==q.a)el.classList.add('dim');
+    el.disabled=true;
+  });
+  document.getElementById('qz-exp').classList.add('on');
+  document.getElementById('qz-next').classList.add('on');
+}
+function nextQ(){qIdx++;renderQuestion();haptic();}
+function renderQuizResult(){
+  const pct=Math.round((qScore/qSession.length)*100);
+  const emoji=pct>=90?'🏆':pct>=70?'✨':pct>=50?'💪':'📖';
+  const msg=pct>=90?'Превосходно! Материал отлично усвоен.':pct>=70?'Хороший результат! Повтори отмеченные темы.':pct>=50?'Неплохо, но есть над чем поработать.':'Вернись к урокам и попробуй ещё раз.';
+  STATE.quizHistory.push({date:Date.now(),score:qScore,total:qSession.length});
+  saveState();hapticNotify(pct>=70?'success':'warning');
+  document.getElementById('test-main').innerHTML=`
+    <div class="res">
+      <div class="res-em">${emoji}</div>
+      <div class="res-sc">${qScore}/${qSession.length}</div>
+      <div class="res-lb">${pct}% правильных ответов</div>
+      <div class="res-msg">${msg}</div>
+      <button class="btn" onclick="renderTestSelect()">К выбору тестов</button>
+      <button class="btn-sec" onclick="beginQuiz(shuffle([...qSession]))">Повторить тест</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// Back button in lesson detail
+document.getElementById('ld-back').onclick=backFromLesson;
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+updateStreak();
+renderHome();
+renderLessons();
+renderKanjiStart();
+renderTestSelect();
+</script>
+</body>
+</html>
